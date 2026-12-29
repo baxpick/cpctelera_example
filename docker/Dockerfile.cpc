@@ -56,7 +56,6 @@ RUN IMG2CPC_MAKEFILE="${MYTOOLS}/cpctelera-linux-cpc/cpctelera/tools/img2cpc/Mak
     if [ -f "${IMG2CPC_MAKEFILE}" ]; then \
         sed -i 's/-l:libfreeimagegnu\.a/-lfreeimage/g' "${IMG2CPC_MAKEFILE}"; \
     fi
-RUN FILE_aslink_h=$(find . -name aslink.h) && [ "${FILE_aslink_h}" != "" ] && sed -i 's/extern[[:space:]]*VOID[[:space:]]*elf();/extern VOID elf(int i);/' ${FILE_aslink_h}
 RUN cd "${MYTOOLS}/cpctelera-linux-cpc" && \
     ./setup.sh --disable-machine-echo || { \
         setup_status=$?; \
